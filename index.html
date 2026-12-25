@@ -1,20 +1,115 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="author" content="Ansh Maurya" />
-    <meta name="description" content="COSMOS ENCYCLOPEDIA - The Complete Encyclopedia of Human Space Achievement. Designed & Developed by Ansh Maurya." />
-    <title>COSMOS ENCYCLOPEDIA | by Ansh Maurya</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
 
-    <script data-goatcounter="https://cosmosexplorer.goatcounter.com/count"
-            async src="//gc.zgo.at/count.js"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COSMOS ENCYCLOPEDIA | Ansh Maurya</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050816;color:#edf6ff;font-family:Arial,sans-serif}
+header{padding:20px;background:#0b142b;border-bottom:1px solid #243657;position:sticky;top:0}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:17px;font-weight:bold;letter-spacing:2px;color:#52e5ff}
+nav a{color:#c8d8ed;text-decoration:none;margin:7px}
+nav a:hover{color:#52e5ff}
+.hero{max-width:1100px;margin:auto;padding:100px 22px;text-align:center}
+.eyebrow{color:#52e5ff;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(38px,7vw,70px);color:#72eaff;margin:22px 0}
+.hero p,.section p{color:#aabbd5;line-height:1.8;font-size:17px}
+.btn{display:inline-block;margin:15px 5px;padding:13px 20px;background:#32cbe9;color:#04101d;text-decoration:none;border-radius:7px;font-weight:bold}
+.section{max-width:1100px;margin:auto;padding:65px 22px;border-top:1px solid #1d2b48}
+h2{font-size:30px;color:#72eaff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}
+.card{padding:24px;background:#101c35;border:1px solid #253b60;border-radius:12px}
+.card h3{color:#72eaff}
+.card p{font-size:15px}
+input{width:100%;max-width:500px;padding:14px;background:#101c35;border:1px solid #38527e;border-radius:8px;color:white;font-size:16px}
+.term{padding:15px 0;border-bottom:1px solid #253b60}
+.term b{color:#52e5ff}
+.term span{display:block;color:#aabbd5;margin-top:6px;line-height:1.6}
+footer{text-align:center;padding:30px;color:#879bb9;border-top:1px solid #253b60}
+@media(max-width:600px){nav{flex-direction:column}.hero{padding:65px 20px}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="brand">✦ COSMOS ENCYCLOPEDIA</div>
+<div>
+<a href="#home">Home</a>
+<a href="#research">Research</a>
+<a href="#spacecraft">Spacecraft</a>
+<a href="#dictionary">Dictionary</a>
+<a href="#about">About</a>
+</div>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="eyebrow">A JOURNEY THROUGH THE UNIVERSE</div>
+<h1>Explore the Infinite Cosmos</h1>
+<p>Discover the science, missions and extraordinary technology that help humanity understand our universe.</p>
+<a class="btn" href="#research">Begin Exploring</a>
+<a class="btn" href="#spacecraft">Discover Spacecraft</a>
+</section>
+
+<section class="section" id="research">
+<div class="eyebrow">01 / KNOWLEDGE</div>
+<h2>Space Research</h2>
+<p>Explore the discoveries and scientific ideas that expand our understanding of space.</p>
+<div class="grid">
+<div class="card"><h3>🌌 Cosmology</h3><p>Study the origin, evolution and structure of the universe.</p></div>
+<div class="card"><h3>🪐 Exoplanets</h3><p>Discover planets orbiting stars beyond our solar system.</p></div>
+<div class="card"><h3>🔭 Astrophysics</h3><p>Understand stars, galaxies, black holes and cosmic phenomena.</p></div>
+</div>
+</section>
+
+<section class="section" id="spacecraft">
+<div class="eyebrow">02 / EXPLORATION</div>
+<h2>Spacecraft</h2>
+<p>Explore the technology that takes humanity beyond Earth.</p>
+<div class="grid">
+<div class="card"><h3>🚀 Launch Vehicles</h3><p>Rockets that carry spacecraft and satellites into orbit.</p></div>
+<div class="card"><h3>🛰️ Space Probes</h3><p>Robotic explorers studying planets and distant worlds.</p></div>
+<div class="card"><h3>🔭 Space Telescopes</h3><p>Observatories that reveal distant galaxies and stars.</p></div>
+</div>
+</section>
+
+<section class="section" id="dictionary">
+<div class="eyebrow">03 / QUICK REFERENCE</div>
+<h2>Space Dictionary</h2>
+<p>Search important astronomy terms.</p>
+<input id="search" placeholder="Search galaxy, orbit, nebula..." aria-label="Search dictionary">
+<div id="terms">
+<div class="term"><b>Galaxy</b><span>A vast system of stars, gas, dust and dark matter held together by gravity.</span></div>
+<div class="term"><b>Nebula</b><span>A large cloud of gas and dust in space.</span></div>
+<div class="term"><b>Orbit</b><span>The curved path followed by an object around another object under gravity.</span></div>
+<div class="term"><b>Light-year</b><span>The distance light travels in one year.</span></div>
+<div class="term"><b>Exoplanet</b><span>A planet orbiting a star outside our solar system.</span></div>
+<div class="term"><b>Supernova</b><span>A powerful explosion associated with certain stages of stellar evolution.</span></div>
+<div class="term"><b>Black Hole</b><span>A region of spacetime where gravity is so strong that light cannot escape.</span></div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="eyebrow">04 / THE PROJECT</div>
+<h2>About Cosmos Encyclopedia</h2>
+<p>A space-education project designed to make astronomy, scientific discovery and human space achievement easier to explore.</p>
+<div class="card"><h3>Designed & Developed by Ansh Maurya</h3><p>A passion project for space education.</p></div>
+</section>
+</main>
+
+<footer>© 2026 COSMOS ENCYCLOPEDIA · Ansh Maurya</footer>
+
+<script>
+document.getElementById("search").addEventListener("input",function(){
+const q=this.value.toLowerCase();
+document.querySelectorAll("#terms .term").forEach(term=>{
+term.hidden=!term.textContent.toLowerCase().includes(q);
+});
+});
+</script>
+</body>
 </html>
