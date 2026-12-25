@@ -1,3 +1,4 @@
+
 import React, { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -15,7 +16,7 @@ const entries: Entry[] = [
     title: "Apollo 11",
     category: "Missions",
     description: "The first crewed mission to land humans on the Moon and return them safely to Earth.",
-    facts: ["Agency: NASA", "Landing: 20 July 1969", "Crew: Neil Armstrong, Buzz Aldrin, Michael Collins"],
+    facts: ["Agency: NASA", "Landing: 20 July 1969", "Crew: Neil Armstrong, Buzz Aldrin and Michael Collins"],
     tag: "Lunar exploration",
     icon: "🚀"
   },
@@ -31,7 +32,7 @@ const entries: Entry[] = [
     title: "James Webb Space Telescope",
     category: "Observatories",
     description: "A space observatory studying the early universe, distant galaxies, stars and exoplanets.",
-    facts: ["Launched: 25 December 2021", "Orbit: Sun–Earth L2 region", "Partnership: NASA, ESA, CSA"],
+    facts: ["Launched: 25 December 2021", "Orbit: Sun–Earth L2 region", "Partnership: NASA, ESA and CSA"],
     tag: "Astronomy",
     icon: "🔭"
   },
@@ -63,7 +64,7 @@ const entries: Entry[] = [
     title: "Hubble Space Telescope",
     category: "Observatories",
     description: "A space telescope whose observations have transformed our understanding of the universe.",
-    facts: ["Launched: 24 April 1990", "Orbit: Low Earth orbit", "Mission: NASA / ESA"],
+    facts: ["Launched: 24 April 1990", "Orbit: Low Earth orbit", "Mission: NASA and ESA"],
     tag: "Space telescope",
     icon: "✨"
   },
@@ -111,13 +112,14 @@ function App() {
     });
   }, [query, category]);
 
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <div className="app-shell">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap');
-
         :root {
-          --bg: #050a18;
+          color-scheme: dark;
+          --bg: #050816;
           --panel: #0b142b;
           --cyan: #6be7ff;
           --text: #edf5ff;
@@ -136,7 +138,7 @@ function App() {
           margin: 0;
           background: var(--bg);
           color: var(--text);
-          font-family: 'Exo 2', sans-serif;
+          font-family: 'Exo 2', Arial, sans-serif;
         }
 
         button, input { font: inherit; }
@@ -160,7 +162,7 @@ function App() {
           border-bottom: 1px solid var(--line);
           position: relative;
           z-index: 10;
-          background: rgba(5,10,24,.9);
+          background: rgba(5,10,24,.92);
           backdrop-filter: blur(15px);
         }
 
@@ -216,7 +218,7 @@ function App() {
 
         .hero {
           position: relative;
-          padding: 110px 9% 95px;
+          padding: 105px 9% 95px;
           min-height: 530px;
           display: flex;
           flex-direction: column;
@@ -295,8 +297,8 @@ function App() {
           right: 8%;
           top: 50%;
           transform: translateY(-50%);
-          width: 360px;
-          height: 360px;
+          width: 340px;
+          height: 340px;
           border: 1px solid rgba(107,231,255,.2);
           border-radius: 50%;
           display: grid;
@@ -304,19 +306,19 @@ function App() {
           pointer-events: none;
         }
 
-        .orbit-art::before, .orbit-art::after {
+        .orbit-art:before, .orbit-art:after {
           content: "";
           position: absolute;
           border: 1px solid rgba(107,231,255,.12);
           border-radius: 50%;
         }
 
-        .orbit-art::before { inset: 35px; }
-        .orbit-art::after { inset: 75px; }
+        .orbit-art:before { inset: 35px; }
+        .orbit-art:after { inset: 75px; }
 
         .planet {
-          width: 145px;
-          height: 145px;
+          width: 140px;
+          height: 140px;
           border-radius: 50%;
           background:
             radial-gradient(circle at 30% 25%,#b4eaff,#4974b9 30%,#142a54 70%,#080e20);
@@ -532,38 +534,44 @@ function App() {
           max-width: 680px;
         }
 
-        .mission-symbol {
-          font-size: 42px;
-          color: var(--cyan);
-          padding: 0 15px;
+        .about { padding: 0 9% 85px; }
+
+        .about-panel {
+          padding: 30px;
+          border: 1px solid var(--line);
+          border-radius: 12px;
+          background: rgba(12,23,46,.45);
         }
 
-        .about-section { padding-bottom: 85px; }
-
-        .about-copy {
-          max-width: 760px;
+        .about-panel p {
+          max-width: 850px;
           color: var(--muted);
           font-size: 14px;
           line-height: 1.8;
         }
 
-        footer {
+        .footer {
+          padding: 25px 9%;
           border-top: 1px solid var(--line);
-          padding: 25px 28px;
-          text-align: center;
-          color: #7889a8;
+          display: flex;
+          justify-content: space-between;
+          gap: 15px;
+          flex-wrap: wrap;
+          color: #8393af;
           font-size: 11px;
-          letter-spacing: .6px;
+          letter-spacing: .5px;
         }
 
-        footer span { color: var(--cyan); padding: 0 7px; }
+        .footer strong {
+          color: #dceaff;
+          font-weight: 600;
+        }
 
         .modal-backdrop {
           position: fixed;
           inset: 0;
-          background: rgba(0,0,0,.72);
-          backdrop-filter: blur(7px);
           z-index: 30;
+          background: rgba(0,0,0,.72);
           display: grid;
           place-items: center;
           padding: 20px;
@@ -572,119 +580,163 @@ function App() {
         .modal {
           width: min(560px,100%);
           max-height: 85vh;
-          overflow-y: auto;
-          background: #0b142b;
+          overflow: auto;
+          padding: 30px;
           border: 1px solid rgba(107,231,255,.3);
-          border-radius: 16px;
-          padding: 28px;
-          box-shadow: 0 25px 90px #000;
+          border-radius: 14px;
+          background: #0b142b;
+          box-shadow: 0 25px 90px rgba(0,0,0,.55);
         }
 
         .modal-head {
           display: flex;
           justify-content: space-between;
+          align-items: flex-start;
           gap: 20px;
         }
 
-        .modal h2 {
-          font: 700 21px Orbitron, sans-serif;
-          margin: 12px 0;
-        }
+        .modal-icon { font-size: 32px; }
 
-        .close {
-          flex-shrink: 0;
-          background: none;
+        .modal-close {
+          background: transparent;
           border: 1px solid var(--line);
           color: white;
-          border-radius: 8px;
-          width: 34px;
-          height: 34px;
+          border-radius: 7px;
+          padding: 7px 11px;
           cursor: pointer;
-          font-size: 20px;
+        }
+
+        .modal h2 {
+          font: 700 22px Orbitron, sans-serif;
+          margin: 18px 0 10px;
         }
 
         .modal p {
-          color: #aab8d2;
-          line-height: 1.7;
+          color: var(--muted);
           font-size: 14px;
+          line-height: 1.7;
         }
 
-        .facts {
-          padding-left: 18px;
-          color: #c8d5eb;
-          font-size: 13px;
+        .modal ul {
+          padding-left: 20px;
+          color: #d4e2f8;
           line-height: 2;
+          font-size: 13px;
         }
 
-        @media (max-width:1000px) {
-          .orbit-art { opacity: .2; right: -4%; width: 310px; height: 310px; }
+        .modal-category {
+          color: var(--cyan);
+          font-size: 11px;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+        }
+
+        @media(max-width:900px) {
+          .orbit-art { right: -90px; opacity: .45; }
           .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+          .hero { padding-right: 7%; }
+          .stats { margin-left: 7%; margin-right: 7%; }
+          .section { padding-left: 7%; padding-right: 7%; }
         }
 
-        @media (max-width:600px) {
-          .topbar { height: 66px; padding: 0 6%; }
+        @media(max-width:640px) {
+          .topbar { height: 72px; padding: 0 6%; }
+          .brand-name { font-size: 14px; letter-spacing: 2px; }
+          .brand-sub { font-size: 8px; letter-spacing: 2px; }
+          .menu { display: block; }
 
           .nav {
             display: none;
             position: absolute;
-            top: 65px;
+            top: 71px;
             left: 0;
             right: 0;
-            background: #080f22;
-            padding: 20px 25px;
+            padding: 20px 6%;
+            background: #081126;
             border-bottom: 1px solid var(--line);
             flex-direction: column;
             align-items: flex-start;
+            gap: 20px;
           }
 
           .nav.open { display: flex; }
-          .menu { display: block; }
-          .hero { padding: 72px 7% 55px; min-height: 470px; }
-          h1 { letter-spacing: -1.5px; }
-          .orbit-art { width: 65vw; height: 65vw; right: -20%; top: 120px; opacity: .13; }
-          .stats { grid-template-columns: 1fr; margin: 0 7% 65px; }
-          .stat { padding: 15px 18px; border-right: 0; border-bottom: 1px solid var(--line); }
+          .hero { min-height: 500px; padding: 85px 7% 70px; }
+          .orbit-art { width: 240px; height: 240px; right: -110px; top: 35%; opacity: .3; }
+          .planet { width: 95px; height: 95px; }
+          h1 { font-size: clamp(35px,11vw,54px); letter-spacing: -2px; }
+          .hero-copy { font-size: 14px; }
+
+          .stats {
+            margin: 0 7% 65px;
+            grid-template-columns: 1fr;
+          }
+
+          .stat {
+            border-right: 0;
+            border-bottom: 1px solid var(--line);
+            padding: 19px 23px;
+          }
+
           .stat:last-child { border-bottom: 0; }
-          .section { padding-left: 7%; padding-right: 7%; }
+          .section { padding: 15px 7% 60px; }
           .section-head { display: block; }
-          .section-desc { margin-top: 14px; }
+          .section-desc { margin-top: 15px; }
           .grid { grid-template-columns: 1fr; }
-          .entry { min-height: 190px; }
-          .mission-band { margin: 0 7% 65px; padding: 23px; }
-          .mission-symbol { display: none; }
+          .entry { min-height: 195px; }
+
+          .mission-band {
+            margin: 5px 7% 60px;
+            padding: 25px;
+            display: block;
+          }
+
+          .mission-band .primary { margin-top: 20px; }
+          .about { padding: 0 7% 60px; }
+          .about-panel { padding: 23px; }
+          .footer { padding: 22px 7%; }
+          .modal { padding: 23px; }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-          *, *::before, *::after {
+        @media(prefers-reduced-motion:reduce) {
+          *,*::before,*::after {
             scroll-behavior: auto !important;
-            transition-duration: .01ms !important;
+            transition: none !important;
           }
         }
       `}</style>
 
       <header className="topbar">
-        <a className="brand" href="#home" aria-label="Cosmos Encyclopedia home">
-          <span className="brand-mark">✦</span>
+        <a
+          className="brand"
+          href="#home"
+          onClick={closeMenu}
+          aria-label="Cosmos Encyclopedia home"
+        >
+          <span className="brand-mark" aria-hidden="true">✦</span>
           <span>
             <span className="brand-name">COSMOS</span>
             <span className="brand-sub">ENCYCLOPEDIA</span>
           </span>
         </a>
 
-        <nav className={menuOpen ? "nav open" : "nav"}>
-          <a href="#explore" onClick={() => setMenuOpen(false)}>Explore</a>
-          <a href="#missions" onClick={() => setMenuOpen(false)}>Missions</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-        </nav>
-
         <button
           className="menu"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
+          type="button"
           aria-expanded={menuOpen}
+          aria-label="Toggle navigation"
+          onClick={() => setMenuOpen((open) => !open)}
         >
-          ☰
+          {menuOpen ? "Close" : "Menu"}
         </button>
+
+        <nav
+          className={`nav${menuOpen ? " open" : ""}`}
+          aria-label="Main navigation"
+        >
+          <a href="#home" onClick={closeMenu}>Home</a>
+          <a href="#explore" onClick={closeMenu}>Explore</a>
+          <a href="#about" onClick={closeMenu}>About</a>
+        </nav>
       </header>
 
       <main id="home">
@@ -700,13 +752,18 @@ function App() {
           </h1>
 
           <p className="hero-copy">
-            Discover the missions, machines and breakthroughs that shaped humanity's
-            journey into space. A gateway to the story of exploration beyond our world.
+            Discover the missions, machines and breakthroughs that shaped
+            humanity's journey into space. A gateway to the story of
+            exploration beyond our world.
           </p>
 
           <div className="hero-actions">
-            <a className="primary" href="#explore">Explore the archive&nbsp; ↗</a>
-            <a className="secondary" href="#about">About this project</a>
+            <a className="primary" href="#explore">
+              Explore the archive&nbsp; ↗
+            </a>
+            <a className="secondary" href="#about">
+              About this project
+            </a>
           </div>
         </section>
 
@@ -730,4 +787,178 @@ function App() {
             <div>
               <div className="section-kicker">THE KNOWLEDGE ARCHIVE</div>
               <h2>Explore the cosmos</h2>
-            </div
+            </div>
+            <p className="section-desc">
+              Search the archive and discover landmark missions, spacecraft,
+              observatories and moments in space history.
+            </p>
+          </div>
+
+          <div className="search-wrap">
+            <input
+              className="search"
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search missions, spacecraft, agencies..."
+              aria-label="Search the archive"
+            />
+          </div>
+
+          <div className="filters" aria-label="Filter by category">
+            {categories.map((item) => (
+              <button
+                key={item}
+                type="button"
+                className={`filter${category === item ? " active" : ""}`}
+                aria-pressed={category === item}
+                onClick={() => setCategory(item)}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid" aria-live="polite">
+            {filtered.length > 0 ? (
+              filtered.map((item) => (
+                <article className="entry" key={item.title}>
+                  <div className="entry-top">
+                    <span className="entry-icon" aria-hidden="true">
+                      {item.icon}
+                    </span>
+                    <span className="entry-tag">{item.tag}</span>
+                  </div>
+
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+
+                  <button
+                    className="entry-link"
+                    type="button"
+                    onClick={() => setSelected(item)}
+                  >
+                    Explore entry <span aria-hidden="true">↗</span>
+                  </button>
+                </article>
+              ))
+            ) : (
+              <div className="empty-state">
+                <span aria-hidden="true">⌕</span>
+                <h3>No discoveries found</h3>
+                <p>
+                  Try another search term or choose a different category.
+                </p>
+                <button
+                  className="filter"
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setCategory("All");
+                  }}
+                >
+                  Reset search
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section className="mission-band">
+          <div>
+            <div className="section-kicker">THE NEXT FRONTIER</div>
+            <h2>The universe is still waiting to be explored.</h2>
+            <p>
+              Every discovery begins with a question. Keep looking up, stay
+              curious and explore the science behind our place in the cosmos.
+            </p>
+          </div>
+          <a className="primary" href="#explore">
+            Browse the archive&nbsp; ↗
+          </a>
+        </section>
+
+        <section className="about" id="about">
+          <div className="about-panel">
+            <div className="section-kicker">ABOUT THE PROJECT</div>
+            <h2>Knowledge without boundaries.</h2>
+            <p>
+              Cosmos Encyclopedia is a space-exploration knowledge project
+              created to make the milestones of astronomy and human spaceflight
+              easier to discover. It brings together concise introductions to
+              historic missions, spacecraft, observatories and scientific
+              achievements in one place.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <span>
+          © {new Date().getFullYear()} <strong>COSMOS ENCYCLOPEDIA</strong>
+        </span>
+        <span>Designed &amp; developed by Ansh Maurya</span>
+      </footer>
+
+      {selected && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              setSelected(null);
+            }
+          }}
+        >
+          <section
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
+          >
+            <div className="modal-head">
+              <span className="modal-icon" aria-hidden="true">
+                {selected.icon}
+              </span>
+              <button
+                className="modal-close"
+                type="button"
+                onClick={() => setSelected(null)}
+                aria-label="Close details"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="modal-category">
+              {selected.category} · {selected.tag}
+            </div>
+
+            <h2 id="modal-title">{selected.title}</h2>
+            <p>{selected.description}</p>
+
+            <ul>
+              {selected.facts.map((fact) => (
+                <li key={fact}>{fact}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const rootElement = document.getElementById("root");
+
+if (!rootElement) {
+  throw new Error(
+    "Cosmos Encyclopedia could not find the #root element in index.html."
+  );
+}
+
+createRoot(rootElement).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
